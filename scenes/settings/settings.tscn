@@ -1,0 +1,313 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_screen.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/ui/background.gd" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/components/game_button.tscn" id="3_button"]
+[ext_resource type="Texture2D" path="res://assets/icons/globe.svg" id="4_globe"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_bg")
+style = "pastel"
+accent = Color(0.443137, 0.823529, 0.231373, 1)
+show_doodles = false
+
+[node name="Header" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Row" type="HBoxContainer" parent="Header"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackBtn" parent="Header/Row" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+variant = "circle"
+accent = Color(0.443137, 0.823529, 0.231373, 1)
+icon_name = "back"
+
+[node name="TitleBox" type="VBoxContainer" parent="Header/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -6
+
+[node name="Title" type="Label" parent="Header/Row/TitleBox"]
+layout_mode = 2
+theme_type_variation = &"H1Label"
+theme_override_font_sizes/font_size = 44
+text = "SETTINGS"
+
+[node name="Caption" type="Label" parent="Header/Row/TitleBox"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_colors/font_color = Color(0.145098, 0.196078, 0.290196, 1)
+text = "Make it yours"
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 108.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="AudioCard" type="PanelContainer" parent="Scroll/List"]
+layout_mode = 2
+theme_type_variation = &"GlassPanel"
+
+[node name="Column" type="VBoxContainer" parent="Scroll/List/AudioCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Scroll/List/AudioCard/Column"]
+layout_mode = 2
+theme_type_variation = &"H3Label"
+theme_override_colors/font_color = Color(0.247059, 0.611765, 0.133333, 1)
+text = "AUDIO"
+
+[node name="MusicHeader" type="HBoxContainer" parent="Scroll/List/AudioCard/Column"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scroll/List/AudioCard/Column/MusicHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Music volume"
+
+[node name="MusicValue" type="Label" parent="Scroll/List/AudioCard/Column/MusicHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "60%"
+
+[node name="MusicSlider" type="HSlider" parent="Scroll/List/AudioCard/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"VolumeSlider"
+max_value = 100.0
+step = 1.0
+value = 60.0
+
+[node name="SfxHeader" type="HBoxContainer" parent="Scroll/List/AudioCard/Column"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Scroll/List/AudioCard/Column/SfxHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BodyLabel"
+text = "Sound effects volume"
+
+[node name="SfxValue" type="Label" parent="Scroll/List/AudioCard/Column/SfxHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "80%"
+
+[node name="SfxSlider" type="HSlider" parent="Scroll/List/AudioCard/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"VolumeSlider"
+max_value = 100.0
+step = 1.0
+value = 80.0
+
+[node name="ToggleRow" type="HBoxContainer" parent="Scroll/List/AudioCard/Column"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MusicToggle" parent="Scroll/List/AudioCard/Column/ToggleRow" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "toggle"
+icon_name = "music_on"
+text = "MUSIC ON"
+
+[node name="SfxToggle" parent="Scroll/List/AudioCard/Column/ToggleRow" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "toggle"
+icon_name = "sound_on"
+text = "SOUND ON"
+
+[node name="FeedbackCard" type="PanelContainer" parent="Scroll/List"]
+layout_mode = 2
+theme_type_variation = &"GlassPanel"
+
+[node name="Column" type="VBoxContainer" parent="Scroll/List/FeedbackCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Scroll/List/FeedbackCard/Column"]
+layout_mode = 2
+theme_type_variation = &"H3Label"
+theme_override_colors/font_color = Color(0.101961, 0.498039, 0.658824, 1)
+text = "FEEDBACK"
+
+[node name="VibrationBtn" parent="Scroll/List/FeedbackCard/Column" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+variant = "toggle"
+icon_name = "vibration"
+text = "VIBRATION ON"
+
+[node name="GraphicsCard" type="PanelContainer" parent="Scroll/List"]
+layout_mode = 2
+theme_type_variation = &"GlassPanel"
+
+[node name="Column" type="VBoxContainer" parent="Scroll/List/GraphicsCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Scroll/List/GraphicsCard/Column"]
+layout_mode = 2
+theme_type_variation = &"H3Label"
+theme_override_colors/font_color = Color(0.768627, 0.403922, 0.082353, 1)
+text = "GRAPHICS QUALITY"
+
+[node name="Row" type="HBoxContainer" parent="Scroll/List/GraphicsCard/Column"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="QualityLow" parent="Scroll/List/GraphicsCard/Column/Row" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "secondary"
+text = "LOW"
+
+[node name="QualityMedium" parent="Scroll/List/GraphicsCard/Column/Row" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "primary"
+text = "MEDIUM"
+
+[node name="QualityHigh" parent="Scroll/List/GraphicsCard/Column/Row" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "secondary"
+text = "HIGH"
+
+[node name="QualityDesc" type="Label" parent="Scroll/List/GraphicsCard/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_colors/font_color = Color(0.145098, 0.196078, 0.290196, 1)
+text = "Balanced visuals and speed"
+autowrap_mode = 2
+
+[node name="LanguageCard" type="PanelContainer" parent="Scroll/List"]
+layout_mode = 2
+theme_type_variation = &"GlassPanel"
+
+[node name="Row" type="HBoxContainer" parent="Scroll/List/LanguageCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="Scroll/List/LanguageCard/Row"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_globe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Column" type="VBoxContainer" parent="Scroll/List/LanguageCard/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Scroll/List/LanguageCard/Row/Column"]
+layout_mode = 2
+theme_type_variation = &"H3Label"
+text = "LANGUAGE"
+
+[node name="Value" type="Label" parent="Scroll/List/LanguageCard/Row/Column"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "English — translation system ready for more languages"
+autowrap_mode = 2
+
+[node name="ProgressCard" type="PanelContainer" parent="Scroll/List"]
+layout_mode = 2
+theme_type_variation = &"GlassPanel"
+
+[node name="Column" type="VBoxContainer" parent="Scroll/List/ProgressCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Scroll/List/ProgressCard/Column"]
+layout_mode = 2
+theme_type_variation = &"H3Label"
+theme_override_colors/font_color = Color(0.909804, 0.243137, 0.223529, 1)
+text = "PROGRESS"
+
+[node name="ProgressSummary" type="Label" parent="Scroll/List/ProgressCard/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "0 of 50 levels solved"
+
+[node name="Hint" type="Label" parent="Scroll/List/ProgressCard/Column"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "Resetting removes every star and unlocked level. This cannot be undone."
+autowrap_mode = 2
+
+[node name="ResetBtn" parent="Scroll/List/ProgressCard/Column" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+variant = "danger"
+icon_name = "trash"
+text = "RESET PROGRESS"
+
+[node name="About" type="Label" parent="Scroll/List"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_colors/font_color = Color(0.145098, 0.196078, 0.290196, 1)
+theme_override_font_sizes/font_size = 13
+text = "LINE PUZZLE 3D  ·  v1.0.0\nOriginal art, music and effects · Fonts: Fredoka & Nunito (SIL OFL)"
+horizontal_alignment = 1
+autowrap_mode = 2
+modulate = Color(1, 1, 1, 0.9)

@@ -1,0 +1,121 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/level_info.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/components/game_button.tscn" id="2_button"]
+[ext_resource type="PackedScene" path="res://scenes/components/star_row.tscn" id="3_stars"]
+[ext_resource type="PackedScene" path="res://scenes/components/target_preview.tscn" id="4_preview"]
+
+[node name="LevelInfo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.141176, 0.196078, 0.290196, 0.5)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Center" type="CenterContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="Margin/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_type_variation = &"GlassPanel"
+
+[node name="Content" type="VBoxContainer" parent="Margin/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Margin/Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Titles" type="VBoxContainer" parent="Margin/Center/Panel/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -4
+
+[node name="Title" type="Label" parent="Margin/Center/Panel/Content/Header/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"InkH1Label"
+theme_override_font_sizes/font_size = 36
+text = "LEVEL 1"
+
+[node name="TierLabel" type="Label" parent="Margin/Center/Panel/Content/Header/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "EASY · 7 LINES"
+
+[node name="CloseBtn" parent="Margin/Center/Panel/Content/Header" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+variant = "icon"
+icon_name = "close"
+
+[node name="PreviewCard" type="PanelContainer" parent="Margin/Center/Panel/Content"]
+layout_mode = 2
+theme_type_variation = &"TargetPanel"
+
+[node name="Preview" parent="Margin/Center/Panel/Content/PreviewCard" instance=ExtResource("4_preview")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+
+[node name="StarsRow" type="HBoxContainer" parent="Margin/Center/Panel/Content"]
+layout_mode = 2
+alignment = 1
+
+[node name="Stars" parent="Margin/Center/Panel/Content/StarsRow" instance=ExtResource("3_stars")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+star_size = 38.0
+total = 3
+
+[node name="Stats" type="Label" parent="Margin/Center/Panel/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Not played yet"
+horizontal_alignment = 1
+
+[node name="PlayBtn" parent="Margin/Center/Panel/Content" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+variant = "primary"
+icon_name = "play"
+text = "PLAY LEVEL"
+
+[node name="BackBtn" parent="Margin/Center/Panel/Content" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+variant = "secondary"
+icon_name = "levels"
+text = "BACK TO LEVELS"

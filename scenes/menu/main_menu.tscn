@@ -1,0 +1,224 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/ui/background.gd" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/components/menu_showcase.tscn" id="3_showcase"]
+[ext_resource type="PackedScene" path="res://scenes/components/game_button.tscn" id="4_button"]
+[ext_resource type="Texture2D" path="res://assets/icons/star.svg" id="5_star"]
+[ext_resource type="Script" path="res://scripts/ui/game_logo.gd" id="6_logo"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_bg")
+style = "pastel"
+
+[node name="TopBar" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 92.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Row" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StarsChip" type="PanelContainer" parent="TopBar/Row"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_type_variation = &"ChipPanel"
+
+[node name="Inner" type="HBoxContainer" parent="TopBar/Row/StarsChip"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="TopBar/Row/StarsChip/Inner"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TopStars" type="Label" parent="TopBar/Row/StarsChip/Inner"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_colors/font_color = Color(0.145098, 0.196078, 0.290196, 1)
+text = "0 STARS"
+
+[node name="Spacer" type="Control" parent="TopBar/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="MusicToggle" parent="TopBar/Row" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+variant = "toggle"
+icon_name = "music_on"
+
+[node name="SoundToggle" parent="TopBar/Row" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(62, 62)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+variant = "toggle"
+icon_name = "sound_on"
+
+[node name="LogoArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 88.0
+offset_bottom = 380.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 54
+theme_override_constants/margin_right = 54
+
+[node name="LogoGroup" type="Control" parent="LogoArea"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 292)
+layout_mode = 2
+script = ExtResource("6_logo")
+
+[node name="Tagline" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 372.0
+offset_bottom = 412.0
+grow_horizontal = 2
+theme_type_variation = &"OutlineBodyLabel"
+theme_override_font_sizes/font_size = 22
+text = "Draw the Line. Solve the Puzzle!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Showcase" parent="." instance=ExtResource("3_showcase")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 384.0
+offset_right = 280.0
+offset_bottom = 850.0
+grow_horizontal = 2
+
+[node name="BottomArea" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -424.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
+
+[node name="ButtonsColumn" type="VBoxContainer" parent="BottomArea"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ContinueLabel" type="Label" parent="BottomArea/ButtonsColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OutlineCaptionLabel"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "CONTINUE · LEVEL 1"
+horizontal_alignment = 1
+
+[node name="PlayBtn" parent="BottomArea/ButtonsColumn" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 92)
+layout_mode = 2
+variant = "primary"
+icon_name = "play"
+text = "PLAY"
+
+[node name="SecondaryRow" type="HBoxContainer" parent="BottomArea/ButtonsColumn"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LevelsBtn" parent="BottomArea/ButtonsColumn/SecondaryRow" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "secondary"
+icon_name = "levels"
+text = "LEVELS"
+
+[node name="SettingsBtn" parent="BottomArea/ButtonsColumn/SecondaryRow" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "secondary"
+icon_name = "settings"
+text = "SETTINGS"
+
+[node name="HowToBtn" parent="BottomArea/ButtonsColumn" instance=ExtResource("4_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+variant = "secondary"
+icon_name = "question"
+text = "HOW TO PLAY"
+
+[node name="StatsChip" type="PanelContainer" parent="BottomArea/ButtonsColumn"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ChipPanel"
+
+[node name="Row" type="HBoxContainer" parent="BottomArea/ButtonsColumn/StatsChip"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="StarIcon" type="TextureRect" parent="BottomArea/ButtonsColumn/StatsChip/Row"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatsLabel" type="Label" parent="BottomArea/ButtonsColumn/StatsChip/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_colors/font_color = Color(0.145098, 0.196078, 0.290196, 1)
+text = "0 / 200 SOLVED     ·     0 STARS"

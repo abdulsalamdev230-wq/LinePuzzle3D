@@ -1,0 +1,198 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/components/game_button.tscn" id="2_button"]
+[ext_resource type="Texture2D" path="res://assets/icons/music_on.svg" id="3_music"]
+[ext_resource type="Script" path="res://scripts/ui/background.gd" id="4_bg"]
+
+[node name="Pause" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_bg")
+accent = Color(1, 0.760784, 0.101961, 1)
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.968627, 0.890196, 0.45)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Center" type="CenterContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="Margin/Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_type_variation = &"GlassPanel"
+
+[node name="Content" type="VBoxContainer" parent="Margin/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Margin/Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Margin/Center/Panel/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InkH1Label"
+theme_override_font_sizes/font_size = 38
+text = "PAUSED"
+
+[node name="CloseBtn" parent="Margin/Center/Panel/Content/Header" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_horizontal = 0
+variant = "icon"
+icon_name = "close"
+
+[node name="Blurb" type="Label" parent="Margin/Center/Panel/Content"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Take a breath. Your line is safe."
+autowrap_mode = 2
+
+[node name="MusicHeader" type="HBoxContainer" parent="Margin/Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Margin/Center/Panel/Content/MusicHeader"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_music")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Margin/Center/Panel/Content/MusicHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"H3Label"
+text = "Music"
+
+[node name="MusicValue" type="Label" parent="Margin/Center/Panel/Content/MusicHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "60%"
+
+[node name="MusicSlider" type="HSlider" parent="Margin/Center/Panel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"VolumeSlider"
+max_value = 100.0
+step = 1.0
+value = 60.0
+
+[node name="SfxHeader" type="HBoxContainer" parent="Margin/Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Margin/Center/Panel/Content/SfxHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"H3Label"
+text = "Sound effects"
+
+[node name="SfxValue" type="Label" parent="Margin/Center/Panel/Content/SfxHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+text = "80%"
+
+[node name="SfxSlider" type="HSlider" parent="Margin/Center/Panel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"VolumeSlider"
+max_value = 100.0
+step = 1.0
+value = 80.0
+
+[node name="ToggleRow" type="HBoxContainer" parent="Margin/Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MusicToggle" parent="Margin/Center/Panel/Content/ToggleRow" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "toggle"
+icon_name = "music_on"
+text = "MUSIC ON"
+
+[node name="SfxToggle" parent="Margin/Center/Panel/Content/ToggleRow" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "toggle"
+icon_name = "sound_on"
+text = "SOUND ON"
+
+[node name="ResumeBtn" parent="Margin/Center/Panel/Content" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+variant = "primary"
+icon_name = "play"
+text = "RESUME"
+
+[node name="RestartBtn" parent="Margin/Center/Panel/Content" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+variant = "secondary"
+icon_name = "restart"
+text = "RESTART LEVEL"
+
+[node name="NavRow" type="HBoxContainer" parent="Margin/Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LevelsBtn" parent="Margin/Center/Panel/Content/NavRow" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "ghost"
+icon_name = "levels"
+text = "LEVELS"
+
+[node name="HomeBtn" parent="Margin/Center/Panel/Content/NavRow" instance=ExtResource("2_button")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+variant = "ghost"
+icon_name = "home"
+text = "HOME"

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/star_row.gd" id="1_script"]
+
+[node name="StarRow" type="Control"]
+custom_minimum_size = Vector2(80, 24)
+offset_right = 80.0
+offset_bottom = 24.0
+mouse_filter = 2
+script = ExtResource("1_script")
+star_size = 22.0

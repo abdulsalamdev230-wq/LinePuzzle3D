@@ -1,0 +1,216 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/how_to_play.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/ui/background.gd" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/components/game_button.tscn" id="3_button"]
+[ext_resource type="Texture2D" path="res://assets/icons/pencil.svg" id="4_pencil"]
+[ext_resource type="Texture2D" path="res://assets/icons/undo.svg" id="5_undo"]
+[ext_resource type="Texture2D" path="res://assets/icons/hint.svg" id="6_hint"]
+
+[node name="HowToPlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_bg")
+accent = Color(0.443137, 0.823529, 0.231373, 1)
+show_doodles = false
+
+[node name="Header" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="Row" type="HBoxContainer" parent="Header"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackBtn" parent="Header/Row" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+variant = "circle"
+accent = Color(0.443137, 0.823529, 0.231373, 1)
+icon_name = "back"
+
+[node name="Title" type="Label" parent="Header/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"H1Label"
+theme_override_font_sizes/font_size = 40
+text = "HOW TO PLAY"
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 100.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 0
+
+[node name="Column" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Intro" type="Label" parent="Margin/Column"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+theme_override_colors/font_color = Color(0.145098, 0.196078, 0.290196, 1)
+text = "Recreate the target drawing by walking the pen across the paper."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Step1" type="PanelContainer" parent="Margin/Column"]
+layout_mode = 2
+theme_type_variation = &"GlassPanel"
+
+[node name="Row" type="HBoxContainer" parent="Margin/Column/Step1"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="Margin/Column/Step1/Row"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_pencil")
+modulate = Color(1, 0.760784, 0.101961, 1)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Margin/Column/Step1/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Margin/Column/Step1/Row/Text"]
+layout_mode = 2
+theme_type_variation = &"H3Label"
+text = "1 · SWIPE THE PEN"
+
+[node name="Body" type="Label" parent="Margin/Column/Step1/Row/Text"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Drag across the dots to draw. Every step toggles that connection. Tap a far dot to move the pen without drawing."
+autowrap_mode = 2
+
+[node name="Step2" type="PanelContainer" parent="Margin/Column"]
+layout_mode = 2
+theme_type_variation = &"GlassPanel"
+
+[node name="Row" type="HBoxContainer" parent="Margin/Column/Step2"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="Margin/Column/Step2/Row"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("5_undo")
+modulate = Color(0.160784, 0.65098, 0.898039, 1)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Margin/Column/Step2/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Margin/Column/Step2/Row/Text"]
+layout_mode = 2
+theme_type_variation = &"H3Label"
+text = "2 · MATCH THE TARGET"
+
+[node name="Body" type="Label" parent="Margin/Column/Step2/Row/Text"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Copy the target card exactly. Draw over a line to erase it, or use Undo. Too many stray lines at once and the puzzle fails."
+autowrap_mode = 2
+
+[node name="Step3" type="PanelContainer" parent="Margin/Column"]
+layout_mode = 2
+theme_type_variation = &"GlassPanel"
+
+[node name="Row" type="HBoxContainer" parent="Margin/Column/Step3"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="Margin/Column/Step3/Row"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("6_hint")
+modulate = Color(0.960784, 0.239216, 0.184314, 1)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="VBoxContainer" parent="Margin/Column/Step3/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Margin/Column/Step3/Row/Text"]
+layout_mode = 2
+theme_type_variation = &"H3Label"
+text = "3 · USE YOUR LIFELINES"
+
+[node name="Body" type="Label" parent="Margin/Column/Step3/Row/Text"]
+layout_mode = 2
+theme_type_variation = &"BodyLabel"
+text = "Hint reveals one correct line. Reset clears the board. Using hints caps your stars at two — a clean solve earns three."
+autowrap_mode = 2
+
+[node name="Tip" type="Label" parent="Margin/Column"]
+layout_mode = 2
+theme_type_variation = &"CaptionLabel"
+theme_override_colors/font_color = Color(0.145098, 0.196078, 0.290196, 1)
+text = "The start dot glows green. Take your time — there is no countdown."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Bottom" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="GotItBtn" parent="Bottom" instance=ExtResource("3_button")]
+unique_name_in_owner = true
+layout_mode = 2
+variant = "primary"
+icon_name = "check"
+text = "GOT IT"

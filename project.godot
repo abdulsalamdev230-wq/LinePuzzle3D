@@ -1,0 +1,67 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Line Puzzle 3D"
+config/description="Draw the Line. Solve the Puzzle! 200 handcrafted 3D line puzzles."
+config/version="1.0.0"
+run/main_scene="res://scenes/splash/splash.tscn"
+config/quit_on_go_back=false
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(1, 0.764706, 0.121569, 1)
+boot_splash/image="res://assets/icons/icon.png"
+config/icon="res://assets/icons/icon.png"
+
+[application_run]
+
+disable_stdout=false
+
+[audio]
+
+buses/default_bus_layout="res://resources/configurations/default_bus_layout.tres"
+
+[autoload]
+
+SaveManager="*res://scripts/managers/save_manager.gd"
+SettingsManager="*res://scripts/managers/settings_manager.gd"
+AudioManager="*res://scripts/managers/audio_manager.gd"
+LevelManager="*res://scripts/managers/level_manager.gd"
+GameManager="*res://scripts/managers/game_manager.gd"
+SceneManager="*res://scripts/managers/scene_manager.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/window_width_override=450
+window/size/window_height_override=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
+
+[layer_names]
+
+3d_render/layer_1="World"
+3d_render/layer_2="Glow"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size=2048
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(1, 0.945098, 0.811765, 1)
+occlusion_culling/use_occlusion_culling=true

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://capismoketest0001"]
+
+[ext_resource type="Script" path="res://tools/api_smoke_test.gd" id="1_smoke"]
+
+[node name="ApiSmokeTest" type="Node"]
+script = ExtResource("1_smoke")

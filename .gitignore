@@ -1,0 +1,30 @@
+# Godot 4+ specific ignores
+*.translation
+
+# Mono / C# specific (if any)
+bin/
+obj/
+*.csproj.user
+*.user
+*.userprefs
+
+# Android build artifacts
+android/build/
+android/.build/
+android/gradle/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+
+# Export artifacts
+build/
+
+# Godot editor cache / import cache (regenerated on open)
+.godot/
+
+# Secrets
+.env
+
+# Archives and local noise
+*.zip
+tests/artifacts/
