@@ -1,0 +1,68 @@
+name: Web Build & Deploy
+
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install Godot + export templates
+        run: |
+          set -e
+          V=${{ env.GODOT_VERSION }}
+          wget -q "https://github.com/godotengine/godot/releases/download/${V}-stable/Godot_v${V}-stable_linux.x86_64.zip" -O godot.zip
+          unzip -q godot.zip
+          chmod +x "Godot_v${V}-stable_linux.x86_64"
+          wget -q "https://github.com/godotengine/godot/releases/download/${V}-stable/Godot_v${V}-stable_export_templates.tpz" -O templates.tpz
+          unzip -q templates.tpz -d /tmp/tpl
+          mkdir -p "$HOME/.local/share/godot/export_templates/${V}.stable"
+          mv /tmp/tpl/templates/* "$HOME/.local/share/godot/export_templates/${V}.stable/"
+          ls "$HOME/.local/share/godot/export_templates/${V}.stable/" | grep -i web | head
+
+      - name: Import project
+        run: |
+          V=${{ env.GODOT_VERSION }}
+          "./Godot_v${V}-stable_linux.x86_64" --headless --path . --import || true
+
+      - name: Export web build
+        run: |
+          set -e
+          V=${{ env.GODOT_VERSION }}
+          mkdir -p build/web
+          "./Godot_v${V}-stable_linux.x86_64" --headless --path . --export-release "Web" build/web/index.html
+          touch build/web/.nojekyll
+          ls -la build/web
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
